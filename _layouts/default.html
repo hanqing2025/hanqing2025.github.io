@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ page.description | default: site.description }}">
+    <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+        <nav aria-label="Primary navigation">
+          <a href="{{ '/' | relative_url }}">Home</a>
+          <a href="{{ '/research/' | relative_url }}">Research</a>
+          <a href="{{ '/publications/' | relative_url }}">Publications</a>
+          <a href="{{ '/blog/' | relative_url }}">Blog</a>
+          <a href="{{ '/cv/' | relative_url }}">CV</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="page-shell">
+      <aside class="profile-card">
+        <div class="avatar-placeholder" aria-label="Profile photo placeholder">HZ</div>
+        <h1>Hanqing Zhang</h1>
+        <p class="muted">Add your title and affiliation here.</p>
+        <div class="profile-links">
+          <span>Add email</span>
+          <span>Add GitHub</span>
+          <span>Add Google Scholar</span>
+        </div>
+      </aside>
+
+      <main>{{ content }}</main>
+    </div>
+
+    <footer>
+      <span>© {{ 'now' | date: '%Y' }} Hanqing Zhang</span>
+      <span>Built with Jekyll and GitHub Pages</span>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+title: "Hanqing Zhang"
+name: "Hanqing Zhang"
+description: "Academic homepage"
+url: "https://hanqing2025.github.io"
+baseurl: ""
+markdown: kramdown
+permalink: /blog/:year/:month/:day/:title/
+future: false
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
