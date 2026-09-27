@@ -1,38 +1,27 @@
 # Hanqing Zhang — Academic Homepage
 
-A privacy-safe Jekyll starter for `https://hanqing2025.github.io`.
+This site uses the original [Academic Pages](https://github.com/academicpages/academicpages.github.io) Jekyll template, imported from upstream commit `3d28cd27d0551b3d9dd8132f207538355fbbc7cc`. The template layouts, includes, Sass, JavaScript, and theme assets are kept as upstream files. Site-specific changes are in the configuration, navigation, and content files.
 
-## Publish
+## Edit the site
 
-From this folder, run:
+- Site title, sidebar, and links: `_config.yml`
+- Main navigation: `_data/navigation.yml`
+- Homepage and other pages: `_pages/`
+- Blog posts: `_posts/YYYY-MM-DD-title.md`
+- Publications: add Markdown files under `_publications/` when available
+- Profile picture: replace `images/profile.png`
+
+The current text contains placeholders inherited from the previous starter site. Replace them with verified personal information before publishing.
+
+## Preview locally
+
+Install Ruby 3.2 and Bundler, then run:
 
 ```bash
-git init
-git branch -M main
-git add .
-git commit -m "Create academic homepage"
-git remote add origin https://github.com/hanqing2025/hanqing2025.github.io.git
-git push -u origin main
+bundle install
+bundle exec jekyll serve
 ```
 
-GitHub Pages should build the Jekyll site from the `main` branch. If it does not appear after a few minutes, open repository **Settings → Pages**, choose **Deploy from a branch**, then select `main` and `/ (root)`.
+Open `http://localhost:4000`.
 
-## Add a blog post
-
-Create `_posts/YYYY-MM-DD-title.md` with:
-
-```yaml
----
-title: "Post title"
-excerpt: "Short summary"
-read_time: 8
----
-
-Write the post in Markdown here.
-```
-
-## Personalize
-
-- Replace the placeholders in `_layouts/default.html`.
-- Edit `index.md`, `research.md`, `publications.md`, and `cv.md`.
-- Replace the `HZ` avatar placeholder with an image when ready.
+For GitHub Pages, publish the `main` branch from the repository root in **Settings → Pages**. The site URL is `https://hanqing2025.github.io`.

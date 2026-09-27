@@ -1,0 +1,16 @@
+---
+layout: archive
+title: "Publications"
+permalink: /publications/
+author_profile: true
+---
+
+Add peer-reviewed publications, preprints, or manuscripts here when appropriate. Use a consistent format and clearly label the status of each work.
+
+{% if site.publications.size > 0 %}
+  {% for post in site.publications reversed %}
+    {% include archive-single.html %}
+  {% endfor %}
+{% else %}
+  <p><strong>Publication list coming soon.</strong></p>
+{% endif %}
