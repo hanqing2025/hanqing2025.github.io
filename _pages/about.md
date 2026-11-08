@@ -17,10 +17,8 @@ Write two or three concise paragraphs about your current position, academic back
 
 ## Research Interests
 
-Simple and Effective!
-
-- **Research area** — Add a one-sentence description.
-- **Research area** — Add a one-sentence description.
+- **Trustworthy AI** — Add a one-sentence description.
+- **AI Security** — Add a one-sentence description.
 - **Research area** — Add a one-sentence description.
 
 ## News

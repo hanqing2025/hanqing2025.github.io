@@ -24,8 +24,8 @@ author:
   # Biographic information
   avatar           : "profile.png"
   name             : "Hanqing Zhang"
-  pronouns         : # example: "she/her"
-  bio              :
+  pronouns         : "he/him" # example: "she/her"
+  bio              : "Simple and Effective"
   location         :
   employer         :
   uri              : # URL
