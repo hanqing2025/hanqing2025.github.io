@@ -120,7 +120,6 @@ main { display: grid; align-items: center; min-height: calc(100svh - 86px); padd
   background: #edcd8f;
 }
 .access { align-self: center; padding: 40px 48px; }
-#enter { width: 100%; margin-top: 26px; }
 #restore { display: flex; margin: 10px auto -8px; font-size: .89rem; }
 dialog { width: min(420px, 92vw); padding: 30px; color: var(--ink); }
 dialog::backdrop { background: #081c1db3; }
@@ -190,4 +189,43 @@ article .note { text-align: right; margin-top: 14px; }
 }
 @media print {
   body { display: none; }
+}
+
+/* Private repository connection, sync state and version comparison */
+.access { min-width: 0; }
+#enter, #authorize { width: 100%; margin-top: 22px; }
+#connect ol {
+  padding-left: 20px;
+  margin: 0;
+  font-size: .88rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+#connect li + li { margin-top: 9px; }
+#connect b { color: var(--ink); }
+#connect a, #renew { display: inline; padding: 0 3px; text-decoration: underline; text-underline-offset: 3px; }
+#close-auth { display: flex; margin: 8px auto -10px; }
+.sync {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: var(--wash);
+  font-size: .86rem;
+  color: var(--teal);
+}
+.sync button { margin-left: auto; padding: 5px 0 5px 8px; flex: none; }
+.sync button:hover { text-decoration: underline; }
+#conflict { width: min(740px, 94vw); }
+.versions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.versions section { background: var(--ground); padding: 14px; border-radius: 8px; }
+.versions pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 40vh; overflow: auto; }
+#conflict .actions { flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .sync { padding: 5px 9px; font-size: .8rem; }
+  #conflict { padding: 18px; }
+  .versions { grid-template-columns: 1fr; }
+  .versions pre { max-height: 20vh; }
 }

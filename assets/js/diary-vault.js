@@ -35,14 +35,27 @@ export async function encryptDiary({ key, salt, entries }) {
   return bytes;
 }
 
-export async function openDiary(bytes, password) {
+function checkFile(bytes) {
   if (bytes.length < ivEnd + 16 || !header.every((value, i) => bytes[i] === value)) {
     throw new Error("Invalid diary file");
   }
+}
+
+export async function openDiary(bytes, password) {
+  checkFile(bytes);
   const diary = await createDiary(password, bytes.slice(header.length, saltEnd));
+  diary.entries = await readEntries(bytes, diary);
+  return diary;
+}
+
+export async function readEntries(bytes, { key, salt }) {
+  checkFile(bytes);
+  if (!salt.every((value, i) => bytes[header.length + i] === value)) {
+    throw new Error("Different diary");
+  }
   const data = await crypto.subtle.decrypt(
     { name: "AES-GCM", iv: bytes.slice(saltEnd, ivEnd), additionalData: header },
-    diary.key, bytes.subarray(ivEnd)
+    key, bytes.subarray(ivEnd)
   );
   const entries = JSON.parse(new TextDecoder().decode(data));
   if (!entries || typeof entries !== "object" || Array.isArray(entries) ||
@@ -50,8 +63,24 @@ export async function openDiary(bytes, password) {
         fields.length === 3 && fields.every(field => typeof field === "string"))) {
     throw new Error("Invalid diary entries");
   }
-  diary.entries = entries;
-  return diary;
+  return entries;
+}
+
+// Device authorization stays separate from the portable .diary format.
+const deviceContext = encoder.encode("ResearchDiary/device-auth/1");
+export async function sealToken(key, token) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const data = await crypto.subtle.encrypt(
+    { name: "AES-GCM", iv, additionalData: deviceContext }, key, encoder.encode(token)
+  );
+  return { iv, data };
+}
+
+export async function unsealToken(key, { iv, data }) {
+  const token = await crypto.subtle.decrypt(
+    { name: "AES-GCM", iv, additionalData: deviceContext }, key, data
+  );
+  return new TextDecoder().decode(token);
 }
 
 export function openDatabase() {
@@ -67,7 +96,6 @@ export function openDatabase() {
   });
 }
 
-// Check and write in one transaction so a stale tab cannot overwrite newer edits.
 export function readVault(db) {
   return new Promise((resolve, reject) => {
     const request = db.transaction("vault").objectStore("vault").get("diary");
@@ -78,7 +106,9 @@ export function readVault(db) {
 
 export class WriteConflict extends Error {}
 
-export function writeVault(db, bytes, revision) {
+// Store the encrypted snapshot, device authorization and last synchronized
+// version atomically. An older tab may never silently replace newer edits.
+export function writeVault(db, bytes, revision, { auth, base } = {}) {
   return new Promise((resolve, reject) => {
     const transaction = db.transaction("vault", "readwrite");
     const store = transaction.objectStore("vault");
@@ -89,7 +119,7 @@ export function writeVault(db, bytes, revision) {
         transaction.abort();
         return;
       }
-      store.put({ bytes, revision: revision + 1 }, "diary");
+      store.put({ bytes, revision: revision + 1, auth, base }, "diary");
     };
     transaction.oncomplete = () => resolve(revision + 1);
     transaction.onabort = () => reject(transaction.error);

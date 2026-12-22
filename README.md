@@ -28,12 +28,22 @@ For GitHub Pages, publish the `main` branch from the repository root in **Settin
 
 ## 私人科研日记
 
-在主页底部点小锁，或直接打开 `/diary/`。首次使用请在自己的设备上设置至少 12 个字符的独立密码。请妥善保管密码，忘记后无法找回日记，备份也需要密码。
+在主页底部点小锁，或打开 `/diary/`。日记在浏览器中加密，自动提交到独立的私有仓库 `hanqing2025/research-diary` 的 `main` 分支。页面只接受该仓库的授权，仓库身份或私有状态不匹配时会停止同步。
 
-- 解锁后默认打开本地日期的记录，可选日期补写、搜索和修改。输入后自动保存，也可按 ⌘/Ctrl + S。离开电脑前点“锁定”，闲置 10 分钟也会自动锁定。
-- 页面入口公开。每个浏览器配置和网站来源都有各自的日记。密码和正文不会提交到 GitHub。请避免无痕窗口，清除网站数据可能丢失全部本机记录。
-- 定期点“导出备份”，将加密的 `.diary` 文件存到仓库之外。换设备、换浏览器或从本地预览切换到正式站点时，在新页面点“从加密备份恢复”。如果已有日记，解锁后点“导入备份”，只补入本机缺少的日期，保留本机同日记录。各设备不会自动同步。
+### 首次连接
 
-The diary runs on HTTPS or a local development server. It stores a single encrypted snapshot in IndexedDB and uses the same format for backups. [Web Crypto](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/deriveKey) derives a non-exportable AES-256-GCM key with PBKDF2-SHA-256 ([600,000 iterations](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#pbkdf2) and a random 16-byte salt). Each save uses a [fresh 12-byte IV](https://developer.mozilla.org/en-US/docs/Web/API/AesGcmParams). The password and key are never written to the database. Use a trusted browser and site build, as scripts running in an unlocked page can read its contents.
+1. 已有旧版日记时，先在原来的浏览器里用原密码解锁。首次使用新浏览器时，直接从连接页面开始。
+2. 登录 `hanqing2025` 后[创建 GitHub 精细授权令牌](https://github.com/settings/personal-access-tokens/new?name=Research%20Diary&target_name=hanqing2025&contents=write&expires_in=90)。选择 **Only select repositories**，仅勾选 **research-diary**，将 **Contents** 设为 **Read and write**。每台设备可使用不同的令牌名称。详见 [GitHub 的令牌说明](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)。
+3. 在日记页粘贴令牌并连接。新日记需设置至少 12 个字符的独立密码。已有云端记录时输入云端密码。若本机和云端各有一份，按提示验证两份日记并合并，此后使用云端密码。忘记密码无法找回内容。
+4. 令牌仅用于向 GitHub API 验证身份，在此浏览器单独加密保存。令牌不会进入日记文件、备份或提交记录。链接预填的有效期是 90 天，到期后点“更新授权”。请勿把令牌发到聊天或写进代码。
 
-Run the diary format tests with `node --test _tests/diary-vault.test.mjs` on Node.js 24.
+### 日常记录和备份
+
+- 输入后自动在本机加密保存，停笔约 4.5 秒后提交密文。点“保存日记”或按 ⌘/Ctrl + S 可立即同步。解锁、重新联网、切回页面时会检查云端，打开的前台页面也会定期刷新。闲置 10 分钟自动锁定。
+- 离线时先保存到本机。换设备或清除网站数据前，等待“已同步到 GitHub 私有仓库”。若离线后关闭了页面，请在原设备联网并重新解锁。首次授权和换设备读取日记需要网络。
+- 不同日期或同日不同栏目的修改会自动合并。遇到冲突时可以比较两份记录并选择保留的版本。删除会同步到其他设备，历史提交仍保留先前的密文。GitHub 能看到提交时间、提交者和文件大小。
+- 建议定期导出加密的 `.diary` 备份，存放在仓库之外。可从私有仓库的历史版本下载 `vault.diary` 作为备份。导入只补入缺少的日期，保留已有同日记录。
+
+The diary runs on HTTPS or a local development server. It keeps the working snapshot and last synchronized ciphertext in IndexedDB. The [GitHub Contents API](https://docs.github.com/en/rest/repos/contents#create-or-update-file-contents) writes the same encrypted format used for backups, conditional on the last observed blob SHA. [Web Crypto](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/deriveKey) derives a non-exportable AES-256-GCM key with PBKDF2-SHA-256 ([600,000 iterations](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#pbkdf2) and a random 16-byte salt). Each save uses a [fresh 12-byte IV](https://developer.mozilla.org/en-US/docs/Web/API/AesGcmParams). The password and key are never written to the database. Use a trusted browser and site build, as scripts running in an unlocked page can read its contents.
+
+Run the diary format and synchronization tests with `node --test _tests/diary*.test.mjs` on Node.js 24.

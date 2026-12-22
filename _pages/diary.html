@@ -8,15 +8,15 @@ sitemap: false
 <html lang="zh-CN" translate="no">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://api.github.com; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title }} · {{ site.title | escape }}</title>
   <link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/fontawesome.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/diary.css' | relative_url }}">
-  <script type="module" src="{{ '/assets/js/diary.js' | relative_url }}"></script>
+  <link rel="stylesheet" href="{{ '/assets/css/diary.css' | relative_url }}?v=2">
+  <script type="module" src="{{ '/assets/js/diary.js' | relative_url }}?v=2"></script>
 </head>
 <body spellcheck="false" autocorrect="off">
   <header>
@@ -38,8 +38,26 @@ sitemap: false
           <span>{{ site.name | escape }}</span>
         </div>
         <div class="access">
-          <noscript>请启用 JavaScript 以使用本地加密日记。</noscript>
+          <noscript>请启用 JavaScript 以使用加密日记。</noscript>
           <p id="loading" role="status">正在读取本机日记…</p>
+          <div id="setup">
+            <form id="connect" autocomplete="off" hidden>
+              <h2 id="connect-title">连接私有日记</h2>
+              <p id="connect-hint">首次使用此浏览器，请授权访问 GitHub 私有仓库。令牌仅在本机加密保存。</p>
+              <ol>
+                <li><a href="https://github.com/settings/personal-access-tokens/new?name=Research%20Diary&amp;target_name=hanqing2025&amp;contents=write&amp;expires_in=90" target="_blank" rel="noopener noreferrer">创建专用令牌 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>，选择 <b>Only select repositories</b>，只勾选 <b>research-diary</b>。</li>
+                <li>确认 <b>Contents</b> 为 <b>Read and write</b>，生成后将令牌粘贴到下方。</li>
+              </ol>
+              <label for="token">GitHub 精细授权令牌</label>
+              <input id="token" type="password" placeholder="github_pat_…" autocomplete="off" required>
+              <div id="remote-secret" hidden>
+                <label for="remote-password">已有云端日记的密码</label>
+                <input id="remote-password" type="password" autocomplete="off">
+              </div>
+              <p id="token-error" class="error" role="alert"></p>
+              <button class="primary" id="authorize">连接私有仓库</button>
+            </form>
+          </div>
           <form id="access" autocomplete="off" hidden>
             <h2 id="prompt"></h2>
             <p id="hint"></p>
@@ -55,7 +73,7 @@ sitemap: false
           </form>
         </div>
       </div>
-      <p class="note"><i class="fa-solid fa-lock" aria-hidden="true"></i>日记仅在此浏览器中加密保存，不会自动同步。请避开无痕模式，定期导出备份。</p>
+      <p class="note"><i class="fa-solid fa-lock" aria-hidden="true"></i>日记在浏览器中加密后自动同步到私有仓库。日记密码不会上传。</p>
     </section>
 
     <section id="journal" hidden aria-label="科研日记">
@@ -70,6 +88,11 @@ sitemap: false
         </div>
       </aside>
       <article>
+        <div class="sync">
+          <i class="fa-solid fa-cloud" aria-hidden="true"></i>
+          <span id="cloud-status" role="status"></span>
+          <button id="sync">立即同步</button>
+        </div>
         <div class="date-bar">
           <input id="date" type="date" min="0001-01-01" max="9999-12-31" aria-label="日记日期" autocomplete="off">
           <span id="weekday"></span>
@@ -88,11 +111,30 @@ sitemap: false
           <span id="status" role="status"></span>
           <button id="save" class="primary" title="Ctrl / ⌘ + S">保存日记</button>
         </div>
-        <p class="note">仅保存在此浏览器，清除网站数据前请导出备份。闲置 10 分钟后自动锁定。</p>
+        <p class="note">闲置 10 分钟后自动锁定。换设备前请确认已同步。<button id="renew">更新授权</button></p>
       </article>
     </section>
   </main>
 
+  <dialog id="authorization" aria-labelledby="connect-title">
+    <div id="renew-form"></div>
+    <button id="close-auth">关闭</button>
+  </dialog>
+
+  <dialog id="conflict" aria-labelledby="conflict-title">
+    <h2 id="conflict-title">同一天有两份修改</h2>
+    <p id="conflict-date"></p>
+    <div class="versions">
+      <section><strong>本机</strong><pre id="local-version"></pre></section>
+      <section><strong>云端</strong><pre id="cloud-version"></pre></section>
+    </div>
+    <div class="actions">
+      <button id="pause">稍后处理</button>
+      <button class="outline" id="keep-local">使用本机版</button>
+      <button class="outline" id="keep-remote">使用云端版</button>
+      <button class="primary" id="keep-both">保留两版</button>
+    </div>
+  </dialog>
   <dialog id="backup" aria-labelledby="backup-title">
     <form id="backup-form" autocomplete="off">
       <h2 id="backup-title">导入加密备份</h2>
