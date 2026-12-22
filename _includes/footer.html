@@ -15,6 +15,9 @@
     {% if site.atom_feed.hide != true %}
     <li><a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}"><i class="fa fa-fw fa-rss-square" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].feed_label | default: "Feed" }}</a></li>
     {% endif %}
+    {% if page.url == '/' or page.url == '/index.html' %}
+      <li><a href="{{ '/diary/' | relative_url }}" rel="nofollow" title="科研日记" aria-label="科研日记"><i class="fa-solid fa-lock" aria-hidden="true"></i></a></li>
+    {% endif %}
   </ul>
 </div>
 {% endif %}

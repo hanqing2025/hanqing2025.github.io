@@ -5,6 +5,9 @@ _site/
 # Ignore the directory for local files during development
 local/
 
+# Keep downloaded research diary backups out of source control
+*.diary
+
 # Ignore the Gemfile that is generated
 Gemfile.lock
 

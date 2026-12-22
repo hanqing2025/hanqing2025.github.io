@@ -1,0 +1,193 @@
+:root {
+  color-scheme: light;
+  --paper: #fff;
+  --ground: #f4f6f3;
+  --ink: #203738;
+  --muted: #576d6b;
+  --line: #d9e2df;
+  --teal: #17675f;
+  --wash: #e8f3ef;
+  --danger: #ae3932;
+  --shadow: 0 18px 45px #0c39340c, 0 3px 10px #0c393408;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #192726;
+    --ground: #101b1b;
+    --ink: #ebf4f1;
+    --muted: #aac2bc;
+    --line: #39504c;
+    --teal: #85dbcb;
+    --wash: #243e3a;
+    --danger: #ffada3;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0 auto;
+  max-width: 1136px;
+  padding: 0 28px;
+  background: var(--ground);
+  color: var(--ink);
+  font: 15px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+button, input, textarea { font: inherit; color: inherit; }
+a, button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--teal);
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 550;
+  cursor: pointer;
+}
+button:disabled { opacity: .55; cursor: wait; }
+a:hover, button:hover { background: var(--wash); }
+.primary { background: #16675e; color: #fff; padding: 10px 24px; }
+.primary:hover { background: #10534e; }
+.outline { border: 1px solid var(--line); background: var(--paper); }
+i { font-size: .9em; }
+h1, h2, p { margin: 0; }
+h1 { font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif; letter-spacing: .08em; }
+h2 { font-size: 1.55rem; letter-spacing: .02em; }
+p, #entries, #status { color: var(--muted); font-size: .89rem; }
+h2 + p { margin: 6px 0 24px; }
+label { display: block; margin: 18px 0 6px; font-weight: 600; }
+input, textarea {
+  display: block;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 13px;
+  font-size: 1rem;
+}
+input::placeholder, textarea::placeholder { font-size: .92rem; color: var(--muted); opacity: .82; }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+header, nav, .date-bar, .actions { display: flex; gap: 12px; align-items: center; }
+header { min-height: 86px; justify-content: space-between; }
+header a { color: var(--muted); margin-left: -12px; }
+main { display: grid; align-items: center; min-height: calc(100svh - 86px); padding: 10px 0 70px; }
+.note { text-align: center; margin-top: 22px; font-size: .83rem; }
+.note i { margin-right: 8px; }
+.error, #status.error, #delete { color: var(--danger); }
+.error:not(:empty) { margin-top: 12px; }
+
+/* The same cover marks both the locked journal and its index. */
+#gate { width: 100%; max-width: 804px; margin: 0 auto; }
+.book, article, aside, dialog {
+  background: var(--paper);
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.book { display: grid; grid-template-columns: 43% 1fr; overflow: hidden; min-height: 490px; }
+.cover {
+  color: #fbfaf1;
+  --landscape: url("../../images/diary-cover.svg");
+  background: linear-gradient(to left, transparent 18%, #123f40 98%) right / 230px 100% no-repeat,
+    var(--landscape) right 36% / 230px auto no-repeat, #123f40;
+  padding: 48px 36px;
+}
+.book .cover { box-shadow: inset 10px 0 #092f3033, inset 11px 0 #d6f9e51f; }
+@media (min-width: 641px) {
+  .book .cover {
+    background: var(--landscape) center bottom / 100% auto no-repeat, linear-gradient(100deg, #123f40, #1a5150);
+  }
+}
+.cover p {
+  color: #b4d9ca;
+  font: 600 .68rem/1.5 -apple-system, sans-serif;
+  letter-spacing: .23em;
+  text-transform: uppercase;
+}
+.book h1 { font-size: 2.45rem; margin: 5px 0 18px; }
+.book .cover span { font: italic 1.08rem Georgia, serif; color: #e2eae2; }
+.book .cover span::before {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 1px;
+  margin-bottom: 12px;
+  background: #edcd8f;
+}
+.access { align-self: center; padding: 40px 48px; }
+#enter { width: 100%; margin-top: 26px; }
+#restore { display: flex; margin: 10px auto -8px; font-size: .89rem; }
+dialog { width: min(420px, 92vw); padding: 30px; color: var(--ink); }
+dialog::backdrop { background: #081c1db3; }
+
+/* Daily editor and searchable history */
+#journal { display: grid; grid-template-columns: max(245px, 27%) minmax(0, 1fr); align-items: start; gap: 24px; }
+aside { min-width: 0; overflow: hidden; }
+aside .cover { padding: 25px; }
+aside h1 { font-size: 1.6rem; }
+aside span { font-size: .82rem; }
+.history { padding: 18px 16px; }
+#entries { max-height: 53vh; overflow-y: auto; margin-top: 16px; }
+#entries button { display: block; width: 100%; color: var(--ink); text-align: left; margin-top: 3px; }
+#entries [aria-current] { background: var(--wash); color: var(--teal); }
+#entries span {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 400;
+  color: var(--muted);
+}
+article { padding: 24px 32px 20px; }
+.date-bar { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+#date { width: auto; font-weight: 650; font-size: 1.22rem; padding: 0 4px; border: none; }
+#weekday { color: var(--muted); }
+#today { margin-left: auto; font-size: .88rem; padding: 5px 14px; }
+label i { width: 24px; text-align: center; color: var(--teal); margin-right: 6px; }
+textarea { resize: vertical; line-height: 1.85; }
+.actions { margin-top: 24px; justify-content: flex-end; }
+.actions button { flex: none; }
+#delete { margin-right: auto; }
+article .note { text-align: right; margin-top: 14px; }
+
+@media (max-height: 800px) {
+  header { min-height: 64px; }
+  #editor label { margin-top: 12px; }
+  textarea { line-height: 1.65; }
+}
+@media (max-width: 800px) {
+  body { padding: 0 16px; }
+  .access { padding: 32px; }
+  .book .cover { padding: 35px 26px; }
+  #journal { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  article { grid-row: 1; padding: 20px; }
+}
+@media (max-width: 640px) {
+  header { min-height: 68px; flex-wrap: wrap; gap: 4px; padding: 12px 0; }
+  nav { gap: 2px; margin-left: auto; }
+  nav button { font-size: .88rem; padding: 8px; }
+  main { padding: 12px 0 32px; min-height: calc(100svh - 68px); }
+  #gate { max-width: 420px; }
+  .book { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .book .cover { padding: 27px 24px; }
+  .book h1 { font-size: 1.85rem; margin: 2px 0 0; }
+  .book .cover span { display: none; }
+  .cover p { font-size: .58rem; letter-spacing: .16em; }
+  .access { padding: 24px; }
+  h2 { font-size: 1.32rem; }
+  article { padding: 16px; }
+  .date-bar, .actions { gap: 7px; }
+  #date { font-size: 1rem; padding: 0; }
+  #weekday, #status { font-size: .8rem; }
+  .actions button, #today { padding: 8px 10px; }
+  #delete { padding-left: 0; }
+  .note, article .note { text-align: left; }
+}
+@media print {
+  body { display: none; }
+}

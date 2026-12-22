@@ -165,6 +165,8 @@ include:
   - _pages
   - files
 exclude:
+  - "*.diary"
+  - "**/*.diary"
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache
