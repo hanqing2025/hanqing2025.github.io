@@ -1,16 +1,17 @@
 ---
-layout: blog-page
+layout: single
 title: 写博客
 lang: zh-CN
 permalink: /blog/write/
 sitemap: false
+author_profile: true
 ---
+<noscript>请启用 JavaScript 后再写博客。</noscript>
 <form id="compose" autocomplete="off" inert>
-  <div class="heading">
-    <h1>写博客</h1>
+  <div class="md-heading">
+    <label for="headline">文章标题</label>
     <span id="visibility">公开</span>
   </div>
-  <label for="headline">文章标题</label>
   <input id="headline" required placeholder="标题会显示在 Blog 列表里" autocomplete="off">
   <div class="md-heading">
     <label for="body">正文 <span>Markdown</span></label>
@@ -51,8 +52,8 @@ sitemap: false
   </div>
   <p class="error" id="error" role="alert"></p>
   <div class="actions">
-    <button type="submit" id="download" class="outline">下载文章文件</button>
-    <button type="submit" id="publish" class="primary">发布公开文章</button>
+    <button type="submit" id="download" class="btn">下载文章文件</button>
+    <button type="submit" id="publish" class="btn">发布公开文章</button>
   </div>
   <p id="status" role="status">草稿只在当前页面中，离开前请下载或发布。</p>
 </form>
@@ -65,8 +66,8 @@ sitemap: false
     <input type="password" id="token" required autocomplete="off" placeholder="github_pat_…">
     <p class="error" id="send-error" role="alert"></p>
     <div class="actions">
-      <button type="button" id="cancel">返回编辑</button>
-      <button class="primary" id="submit">确认发布</button>
+      <button type="button" id="cancel" class="btn">返回编辑</button>
+      <button class="btn" id="submit">确认发布</button>
     </div>
   </form>
 </dialog>

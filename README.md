@@ -1,6 +1,6 @@
 # Hanqing Zhang — Academic Homepage
 
-This site uses the [Academic Pages](https://github.com/academicpages/academicpages.github.io) Jekyll template, imported from upstream commit `3d28cd27d0551b3d9dd8132f207538355fbbc7cc`. The research diary has its own page, styles, and JavaScript, with a link in the homepage footer.
+This site uses the [Academic Pages](https://github.com/academicpages/academicpages.github.io) Jekyll template, imported from upstream commit `3d28cd27d0551b3d9dd8132f207538355fbbc7cc`. Public posts, protected posts and the blog editor share the theme's single-page layout. The research diary has its own page and is linked from the navigation and homepage footer.
 
 ## Edit the site
 
@@ -41,7 +41,7 @@ For GitHub Pages, publish the `main` branch from the repository root in **Settin
 
 ## 私人科研日记
 
-在主页底部点小锁，或打开 `/diary/`。日记在浏览器中加密，自动提交到独立的私有仓库 `hanqing2025/research-diary` 的 `main` 分支。页面只接受该仓库的授权，仓库身份或私有状态不匹配时会停止同步。
+点顶部导航里的 **Diary**（手机上展开菜单），也可以点主页底部的小锁，或直接打开 `/diary/`。日记在浏览器中加密，自动提交到独立的私有仓库 `hanqing2025/research-diary` 的 `main` 分支。页面只接受该仓库的授权，仓库身份或私有状态不匹配时会停止同步。
 
 ### 首次连接
 

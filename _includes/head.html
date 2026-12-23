@@ -1,6 +1,11 @@
 {% include base_path %}
 
 <meta charset="utf-8">
+{% if blog_tools %}
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self';{% if page.url == '/blog/write/' %} connect-src https://api.github.com;{% endif %} form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+{% endif %}
 
 {% include seo.html %}
 
@@ -8,9 +13,11 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+{% unless blog_tools %}
 <script>
   document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
 </script>
+{% endunless %}
 
 <!-- For all browsers -->
-<link rel="stylesheet" href="{{ base_path }}/assets/css/main.css">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">

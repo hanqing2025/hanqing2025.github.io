@@ -3,15 +3,25 @@ layout: compress
 ---
 
 {% include base_path %}
+{% if page.encrypted_body or page.url == '/blog/write/' %}
+  {% assign blog_tools = true %}
+{% endif %}
 
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
+<html lang="{{ page.lang | default: site.locale | slice: 0,2 }}" class="{% if blog_tools %}js{% else %}no-js{% endif %}"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}{% if blog_tools %} translate="no"{% endif %}>
   <head>
     {% include head.html %}
-    {% include head/custom.html %}
+    {% if blog_tools %}
+      <link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}">
+      <link rel="stylesheet" href="{{ '/assets/css/fontawesome.css' | relative_url }}">
+      <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}?v=4">
+      <link rel="modulepreload" href="{{ '/assets/js/lib/marked.esm.js' | relative_url }}">
+    {% else %}
+      {% include head/custom.html %}
+    {% endif %}
   </head>
 
-  <body>
+  <body{% if blog_tools %} spellcheck="false" autocorrect="off"{% endif %}>
 
     {% include browser-upgrade.html %}
     {% include masthead.html %}
@@ -20,7 +30,7 @@ layout: compress
 
     <div class="page__footer">
       <footer>
-        {% include footer/custom.html %}
+        {% unless blog_tools %}{% include footer/custom.html %}{% endunless %}
         {% include footer.html %}
       </footer>
     </div>

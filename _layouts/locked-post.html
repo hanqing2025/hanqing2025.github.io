@@ -1,17 +1,12 @@
 ---
-layout: blog-page
+layout: single
 ---
-<h1>{{ page.title | escape }}</h1>
-<div class="byline">
-  <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
-  <button id="relock" class="outline" hidden><i class="fa-solid fa-lock" aria-hidden="true"></i> Lock</button>
-</div>
+<noscript>JavaScript is required to unlock this post.</noscript>
 <form id="unlock" autocomplete="off">
-  <label for="password"><i class="fa-solid fa-lock" aria-hidden="true"></i> Password required</label>
-  <p>Enter the password to read the full post.</p>
+  <label for="password">Enter the password to read the full post.</label>
   <div class="unlock-fields">
     <input type="password" id="password" aria-label="Password" autocomplete="off" required disabled>
-    <button class="primary" id="read" disabled>Loading…</button>
+    <button class="btn" id="read" disabled>Loading…</button>
   </div>
   <p class="error" id="error" role="alert"></p>
 </form>
