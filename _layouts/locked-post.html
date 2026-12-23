@@ -15,6 +15,6 @@ layout: blog-page
   </div>
   <p class="error" id="error" role="alert"></p>
 </form>
-<section id="full-post" class="markdown" tabindex="-1" hidden></section>
+<section id="full-post" class="markdown" tabindex="-1" hidden{% if page.data_bars %} data-bars{% endif %}></section>
 <template id="sealed-post">{{ page.encrypted_body | escape }}</template>
-<script type="module" src="{{ '/assets/js/blog-read.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/blog-read.js' | relative_url }}?v=2"></script>

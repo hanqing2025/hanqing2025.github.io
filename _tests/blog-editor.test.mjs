@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { formatSelection } from "../assets/js/blog-editor.js";
+import { comparison } from "../assets/js/blog-charts.js";
 
 function edit(source, selection, format) {
   const at = source.indexOf(selection);
@@ -31,4 +32,23 @@ test("block commands preserve adjacent text and separate blocks", () => {
   const [text, selection] = edit("保留", "保留", "table");
   assert.ok(text.startsWith("保留\n\n| 列名一 | 列名二 |"));
   assert.equal(selection, "列名一");
+});
+
+test("paired bars require complete and consistently ordered series, with a fixed 0–100 scale", () => {
+  const intro = "下列是“周一”的数据";
+  const start = ["甲组：完成 72.5%。", "乙组：38%"];
+  const rest = ['"周二"：甲组 81%，乙组 51%。', '“周三”：甲组 100%，乙组 0%'];
+  assert.deepEqual(comparison(intro, start, rest), {
+    labels: ["甲组", "乙组"],
+    groups: [
+      { title: "周一", values: [72.5, 38] },
+      { title: "周二", values: [81, 51] },
+      { title: "周三", values: [100, 0] }
+    ]
+  });
+  for (const invalid of ['“周二”：乙组 81%，甲组 51%', '“周二”：甲组 101%，乙组 51%', '“周二”：甲组 5%']) {
+    assert.equal(comparison(intro, start, [invalid]), undefined);
+  }
+  assert.equal(comparison(intro, ["甲组：0%", "乙组：缺失"], rest), undefined);
+  assert.equal(comparison("不分组", start, rest), undefined);
 });

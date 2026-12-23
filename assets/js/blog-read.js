@@ -1,5 +1,6 @@
 import { readPost } from "./blog-post.js";
 import { renderMarkdown } from "./blog-markdown.js";
+import { addDataBars } from "./blog-charts.js";
 
 const $ = id => document.getElementById(id);
 const form = $("unlock");
@@ -36,6 +37,7 @@ form.onsubmit = async event => {
     const text = await readPost($("sealed-post").content.textContent.trim(), password);
     if (attempt !== generation) return;
     renderMarkdown(article, text);
+    if (article.hasAttribute("data-bars")) addDataBars(article);
     form.hidden = true;
     article.hidden = $("relock").hidden = false;
     lastActivity = Date.now();
