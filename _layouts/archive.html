@@ -17,6 +17,11 @@ layout: default
 
   <div class="archive">
     {% unless page.header.overlay_color or page.header.overlay_image %}
+      {% if page.url == "/blog/" %}
+        <a class="blog-write" href="{{ '/blog/write/' | relative_url }}" rel="nofollow" title="Write a post">
+          <i class="fa-solid fa-pen" aria-hidden="true"></i> Write
+        </a>
+      {% endif %}
       <h1 class="page__title">{{ page.title }}</h1>
     {% endunless %}
     {{ content }}

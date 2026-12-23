@@ -1,0 +1,47 @@
+---
+layout: blog-page
+title: 写博客
+lang: zh-CN
+permalink: /blog/write/
+sitemap: false
+---
+<form id="compose" autocomplete="off" inert>
+  <div class="heading">
+    <h1>写博客</h1>
+    <span id="visibility">公开</span>
+  </div>
+  <label for="headline">文章标题</label>
+  <input id="headline" required placeholder="标题会显示在 Blog 列表里" autocomplete="off">
+  <label for="body">正文</label>
+  <textarea id="body" rows="11" required placeholder="开始写作，支持 Markdown…" autocomplete="off"></textarea>
+  <div class="protection">
+    <label><input type="checkbox" id="protect" autocomplete="off">需要密码才能查看全文</label>
+    <p id="notice">默认公开。发布后，任何人都可以阅读正文，公开仓库和 RSS 也会保留内容。</p>
+    <div id="check-diary" hidden>
+      <label for="diary-password">科研日记密码</label>
+      <input id="diary-password" type="password" disabled required autocomplete="off" placeholder="仅在本机验证并加密本篇文章">
+      <p>请在已使用过<a href="{{ '/diary/' | relative_url }}" target="_blank" rel="noopener noreferrer">科研日记</a>的浏览器中操作。加密正文支持标题、列表、引用和代码，不加载图片。</p>
+    </div>
+  </div>
+  <p class="error" id="error" role="alert"></p>
+  <div class="actions">
+    <button type="submit" id="download" class="outline">下载文章文件</button>
+    <button type="submit" id="publish" class="primary">发布公开文章</button>
+  </div>
+  <p id="status" role="status">草稿只在当前页面中，离开前请下载或发布。</p>
+</form>
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <form id="send" autocomplete="off">
+    <h2 id="confirm-title"></h2>
+    <p id="summary"></p>
+    <p>使用<a href="https://github.com/settings/personal-access-tokens/new?name=Blog%20Publishing&amp;target_name=hanqing2025&amp;contents=write&amp;expires_in=30" target="_blank" rel="noopener noreferrer">主页发布令牌</a>，仅授权 <b>hanqing2025.github.io</b> 的 Contents 读写权限。令牌仅用于本次发布，请勿使用日记令牌。</p>
+    <label for="token">GitHub 发布令牌</label>
+    <input type="password" id="token" required autocomplete="off" placeholder="github_pat_…">
+    <p class="error" id="send-error" role="alert"></p>
+    <div class="actions">
+      <button type="button" id="cancel">返回编辑</button>
+      <button class="primary" id="submit">确认发布</button>
+    </div>
+  </form>
+</dialog>
+<script type="module" src="{{ '/assets/js/blog-write.js' | relative_url }}"></script>

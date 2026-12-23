@@ -27,6 +27,25 @@
   }
 }
 
+.archive a.blog-write {
+  float: right;
+  padding: 0.3em 0.8em;
+  border: 1px solid var(--global-dark-border-color);
+  border-radius: 5px;
+  color: var(--global-text-color);
+  font-size: 0.8em;
+  text-decoration: none;
+
+  &:hover { background: var(--global-footer-bg-color); }
+  i { margin-right: 0.25em; }
+}
+
+.post-lock {
+  color: var(--global-base-color);
+  font-size: 0.7em;
+  vertical-align: 0.12em;
+}
+
 .archive__subtitle {
   margin: 1.414em 0 0;
   padding-bottom: 0.5em;
