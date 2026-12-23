@@ -33,15 +33,31 @@ export async function readPost(payload, password) {
   return new TextDecoder().decode(plain);
 }
 
-export async function preparePost({ title, body, protect, password, diaryBytes }) {
+function postHeader(title, body, date) {
   if (!title.trim() || !body.trim()) throw new Error("请填写标题和正文。");
   if (/[\r\n<>]/.test(title)) throw new Error("请使用单行纯文本标题。");
-  const now = new Date().toISOString();
+  return ["---", "title: " + JSON.stringify(title.trim()), "date: " + date.toISOString()];
+}
+
+// Also used by offline writers that already have the author's chosen password.
+export async function lockedPostSource({ title, body, date, password }) {
+  if (!password) throw new Error("请填写加密密码。");
+  const header = postHeader(title, body, date);
+  const payload = await seal(body, password);
+  return [
+    ...header, "layout: locked-post", "encrypted_body: " + JSON.stringify(payload),
+    'excerpt: "Password required to read the full post."',
+    "read_time: false", "share: false", "comments: false", "related: false",
+    "---", "", "Password required to read the full post.", ""
+  ].join("\n");
+}
+
+export async function preparePost({ title, body, protect, password, diaryBytes }) {
+  const date = new Date();
   const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 60).replace(/^-|-$/g, "");
-  const filename = now.slice(0, 10) + "-" + (slug || "post") + "-" + crypto.randomUUID().slice(0, 8) + ".md";
-  const header = ["---", "title: " + JSON.stringify(title.trim()), "date: " + now];
+  const filename = date.toISOString().slice(0, 10) + "-" + (slug || "post") + "-" + crypto.randomUUID().slice(0, 8) + ".md";
   if (protect === false) {
-    return { filename, source: [...header, "---", "", body, ""].join("\n"), protect };
+    return { filename, source: [...postHeader(title, body, date), "---", "", body, ""].join("\n"), protect };
   }
 
   // Fail closed: verification or encryption errors must never produce a public draft.
@@ -51,12 +67,6 @@ export async function preparePost({ title, body, protect, password, diaryBytes }
   } catch {
     throw new Error("日记密码不正确，或本机日记无法读取。文章尚未导出或发布。");
   }
-  const payload = await seal(body, password);
-  const source = [
-    ...header, "layout: locked-post", "encrypted_body: " + JSON.stringify(payload),
-    'excerpt: "Password required to read the full post."',
-    "read_time: false", "share: false", "comments: false", "related: false",
-    "---", "", "Password required to read the full post.", ""
-  ].join("\n");
+  const source = await lockedPostSource({ title, body, date, password });
   return { filename, source, protect: true };
 }

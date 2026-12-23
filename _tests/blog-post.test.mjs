@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { base64, preparePost, readPost } from "../assets/js/blog-post.js";
+import { base64, lockedPostSource, preparePost, readPost } from "../assets/js/blog-post.js";
 import { createDiary, encryptDiary } from "../assets/js/diary-vault.js";
 
 const title = 'Notes: "进展"';
@@ -22,6 +22,18 @@ test("missing local diary, wrong password and missing visibility cannot export p
   await assert.rejects(preparePost({ title, body }), /连接科研日记/);
   const diaryBytes = await encryptDiary(await createDiary(crypto.randomUUID()));
   await assert.rejects(preparePost({ ...draft, diaryBytes }), /密码不正确/);
+});
+
+test("an offline encrypted Markdown file uses the same reader and requires a password", async () => {
+  const date = new Date("2026-01-01T00:00:00.000Z");
+  const draft = { title, body, date };
+  await assert.rejects(lockedPostSource(draft));
+  const password = crypto.randomUUID();
+  const source = await lockedPostSource({ ...draft, password });
+  assert.ok(source.includes("date: " + date.toISOString()));
+  assert.ok(!source.includes(body));
+  const payload = JSON.parse(source.match(/^encrypted_body: (.+)$/m)[1]);
+  assert.equal(await readPost(payload, password), body);
 });
 
 test("each locked post is independent and can be read with just the diary password", async () => {

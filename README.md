@@ -30,12 +30,14 @@ For GitHub Pages, publish the `main` branch from the repository root in **Settin
 
 在 [Blog](https://hanqing2025.github.io/blog/) 点 **Write** 写新文章。每篇默认公开，勾选 **需要密码才能查看全文** 才会加密这一篇。两类文章都在原来的 Blog 列表中。现有文章的权限保持不变。
 
+写作页支持 Markdown。电脑上可分屏实时预览，手机上可切换编辑和预览。选中文字后用工具栏或 ⌘/Ctrl + B、I、K 加粗、斜体或插入链接。可以直接写表格、嵌套列表、引用和代码块。公开文章发布后由 Jekyll 渲染，预览与加密阅读共用站内的 [Marked](https://github.com/markedjs/marked) 解析器，均不执行 HTML 或加载图片。
+
 - 加密时，请在已连接科研日记的浏览器中输入日记密码。浏览器会在本机核对密码，为每篇文章单独生成盐并加密正文。密码错误或本机没有日记时会停止操作。草稿只保留在当前页面中。
 - 标题、日期和锁标记公开，正文的密文也会随站点和 Git 历史公开。请使用强密码，避免在标题中写敏感信息。任何知道密码的人都能读到全文，无需 GitHub 授权。刷新、离开页面或闲置 10 分钟会重新上锁。加密文章支持段落、标题、列表、引用和代码块，不执行 HTML，也不加载图片。
 - 可以下载生成的 `.md` 文件提交到 `_posts/`，或在网页上确认权限后通过 [GitHub Contents API](https://docs.github.com/en/rest/repos/contents#create-or-update-file-contents) 发布。网页发布使用单独的 GitHub 精细授权令牌，仅给 **hanqing2025.github.io** 的 **Contents** 读写权限。写作页不保存令牌，请勿使用日记令牌。
 - 直接把明文写入 `_posts/` 会公开正文。需要保密的文章请在首次提交前加密。已公开的历史版本、RSS 和其他副本无法靠事后加锁收回。
 
-运行 `node --test _tests/blog-post.test.mjs` 可验证公开文章生成、加密和解密。
+运行 `node --test _tests/blog*.test.mjs` 可验证编辑操作、公开文章生成、加密和解密。
 
 ## 私人科研日记
 

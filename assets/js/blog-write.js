@@ -1,5 +1,6 @@
 import { openDatabase, readVault } from "./diary-vault.js";
 import { base64, preparePost } from "./blog-post.js";
+import { setupMarkdownEditor } from "./blog-editor.js";
 
 const $ = id => document.getElementById(id);
 const editor = $("compose");
@@ -141,6 +142,7 @@ window.addEventListener("pagehide", () => {
 if (window.top !== window.self || !window.crypto?.subtle) {
   $("error").textContent = "请直接在安全的浏览器窗口中打开写作页。";
 } else {
+  setupMarkdownEditor(editor);
   visibility();
   editor.inert = false;
 }

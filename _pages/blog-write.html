@@ -12,15 +12,41 @@ sitemap: false
   </div>
   <label for="headline">文章标题</label>
   <input id="headline" required placeholder="标题会显示在 Blog 列表里" autocomplete="off">
-  <label for="body">正文</label>
-  <textarea id="body" rows="11" required placeholder="开始写作，支持 Markdown…" autocomplete="off"></textarea>
+  <div class="md-heading">
+    <label for="body">正文 <span>Markdown</span></label>
+    <div class="md-modes" role="group" aria-label="编辑器视图">
+      <button type="button" data-view="edit" aria-pressed="true">编辑</button>
+      <button type="button" data-view="split" aria-pressed="false">分屏</button>
+      <button type="button" data-view="preview" aria-pressed="false">预览</button>
+    </div>
+  </div>
+  <div class="md-editor" id="md-editor">
+    <div id="md-tools" role="group" aria-label="Markdown 格式">
+      <button type="button" data-format="heading" aria-label="二级标题" title="二级标题"><i class="fa-solid fa-heading" aria-hidden="true"></i></button>
+      <button type="button" data-format="bold" aria-label="加粗" title="加粗 (⌘/Ctrl + B)"><i class="fa-solid fa-bold" aria-hidden="true"></i></button>
+      <button type="button" data-format="italic" aria-label="斜体" title="斜体 (⌘/Ctrl + I)"><i class="fa-solid fa-italic" aria-hidden="true"></i></button>
+      <button type="button" data-format="strike" aria-label="删除线" title="删除线"><i class="fa-solid fa-strikethrough" aria-hidden="true"></i></button>
+      <button type="button" data-format="quote" aria-label="引用" title="引用"><i class="fa-solid fa-quote-left" aria-hidden="true"></i></button>
+      <button type="button" data-format="bullets" aria-label="无序列表" title="无序列表"><i class="fa-solid fa-list-ul" aria-hidden="true"></i></button>
+      <button type="button" data-format="numbers" aria-label="有序列表" title="有序列表"><i class="fa-solid fa-list-ol" aria-hidden="true"></i></button>
+      <button type="button" data-format="link" aria-label="链接" title="链接 (⌘/Ctrl + K)"><i class="fa-solid fa-link" aria-hidden="true"></i></button>
+      <button type="button" data-format="code" aria-label="行内代码" title="行内代码"><i class="fa-solid fa-code" aria-hidden="true"></i></button>
+      <button type="button" data-format="fence" aria-label="代码块" title="代码块"><i class="fa-solid fa-terminal" aria-hidden="true"></i></button>
+      <button type="button" data-format="table" aria-label="表格" title="表格"><i class="fa-solid fa-table" aria-hidden="true"></i></button>
+    </div>
+    <div class="md-panes">
+      <textarea id="body" rows="11" required placeholder="用 Markdown 写下你的想法…" autocomplete="off" autocapitalize="off"></textarea>
+      <section id="preview" class="markdown" aria-label="正文预览" tabindex="0" hidden></section>
+    </div>
+    <div class="md-footer"><span>本机预览，不加载图片或执行 HTML</span><span id="md-count">0 字符</span></div>
+  </div>
   <div class="protection">
     <label><input type="checkbox" id="protect" autocomplete="off">需要密码才能查看全文</label>
     <p id="notice">默认公开。发布后，任何人都可以阅读正文，公开仓库和 RSS 也会保留内容。</p>
     <div id="check-diary" hidden>
       <label for="diary-password">科研日记密码</label>
       <input id="diary-password" type="password" disabled required autocomplete="off" placeholder="仅在本机验证并加密本篇文章">
-      <p>请在已使用过<a href="{{ '/diary/' | relative_url }}" target="_blank" rel="noopener noreferrer">科研日记</a>的浏览器中操作。加密正文支持标题、列表、引用和代码，不加载图片。</p>
+      <p>请在已连接<a href="{{ '/diary/' | relative_url }}" target="_blank" rel="noopener noreferrer">科研日记</a>的浏览器中操作。解锁后会按预览效果显示 Markdown 正文。</p>
     </div>
   </div>
   <p class="error" id="error" role="alert"></p>

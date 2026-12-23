@@ -12,9 +12,9 @@
   <link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/fontawesome.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/diary.css' | relative_url }}?v=2">
-  <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}?v=2">
 </head>
-<body spellcheck="false" autocorrect="off">
+<body{% if page.url == '/blog/write/' %} class="writer"{% endif %} spellcheck="false" autocorrect="off">
   <header>
     <a href="{{ '/blog/' | relative_url }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Blog</a>
     <span>{{ site.title | escape }}</span>
