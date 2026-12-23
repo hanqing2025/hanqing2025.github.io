@@ -10,11 +10,11 @@ layout: blog-page
   <label for="password"><i class="fa-solid fa-lock" aria-hidden="true"></i> Password required</label>
   <p>Enter the password to read the full post.</p>
   <div class="unlock-fields">
-    <input type="password" id="password" aria-label="Password" autocomplete="off" required>
-    <button class="primary" id="read">Read full post</button>
+    <input type="password" id="password" aria-label="Password" autocomplete="off" required disabled>
+    <button class="primary" id="read" disabled>Loading…</button>
   </div>
   <p class="error" id="error" role="alert"></p>
 </form>
 <section id="full-post" class="markdown" tabindex="-1" hidden{% if page.data_bars %} data-bars{% endif %}></section>
 <template id="sealed-post">{{ page.encrypted_body | escape }}</template>
-<script type="module" src="{{ '/assets/js/blog-read.js' | relative_url }}?v=2"></script>
+<script type="module" src="{{ '/assets/js/blog-read.js' | relative_url }}?v=3"></script>

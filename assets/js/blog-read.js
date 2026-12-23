@@ -60,7 +60,9 @@ document.addEventListener("visibilitychange", () => {
   if (!document.hidden && Date.now() - lastActivity >= timeout) lock();
 });
 window.addEventListener("pagehide", lock);
+$("read").textContent = "Read full post";
 if (window.top !== window.self || !window.crypto?.subtle) {
   $("error").textContent = "Open this page directly in a secure browser.";
-  $("password").disabled = $("read").disabled = true;
+} else {
+  $("password").disabled = $("read").disabled = false;
 }
